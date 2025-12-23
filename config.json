@@ -1,0 +1,34 @@
+{
+  "fields": [
+    {
+      "name": "title",
+      "selector": "meta[property='og:title']",
+      "attr": "content"
+    },
+    {
+      "name": "description",
+      "selector": "meta[property='og:description']",
+      "attr": "content"
+    },
+    {
+      "name": "image",
+      "selector": "meta[property='og:image']",
+      "attr": "content"
+    },
+    {
+      "name": "url",
+      "selector": "meta[property='og:url']",
+      "attr": "content"
+    },
+    {
+      "name": "provider_id",
+      "selector": "meta[name='home:provider_id']",
+      "attr": "content"
+    },
+    {
+      "name": "provider",
+      "selector": "meta[name='home:provider']",
+      "attr": "content"
+    }
+  ]
+}
