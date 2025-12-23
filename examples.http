@@ -1,0 +1,70 @@
+### Health Check
+GET http://localhost:8080/health
+
+### Scrape with CSS Selectors (Static Page)
+POST http://localhost:8080/scrape
+Content-Type: application/json
+
+{
+  "url": "https://example.com",
+  "type": "website",
+  "fields": [
+    {
+      "name": "title",
+      "selector": "h1"
+    },
+    {
+      "name": "description",
+      "selector": "p"
+    }
+  ]
+}
+
+### Scrape with Attributes
+POST http://localhost:8080/scrape
+Content-Type: application/json
+
+{
+  "url": "https://example.com",
+  "type": "article",
+  "fields": [
+    {
+      "name": "title",
+      "selector": "meta[property='og:title']",
+      "attr": "content"
+    },
+    {
+      "name": "description",
+      "selector": "meta[property='og:description']",
+      "attr": "content"
+    },
+    {
+      "name": "image",
+      "selector": "meta[property='og:image']",
+      "attr": "content"
+    }
+  ]
+}
+
+### Scrape with JSON Paths (Hydrated Page)
+POST http://localhost:8080/scrape
+Content-Type: application/json
+
+{
+  "url": "https://example-nextjs-site.com/product/123",
+  "type": "product",
+  "fields": [
+    {
+      "name": "product_id",
+      "json_path": "props.pageProps.product.id"
+    },
+    {
+      "name": "product_name",
+      "json_path": "props.pageProps.product.name"
+    },
+    {
+      "name": "price",
+      "json_path": "props.pageProps.product.price"
+    }
+  ]
+}

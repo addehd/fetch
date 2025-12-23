@@ -1,34 +1,137 @@
 {
-  "fields": [
+  "sites": [
     {
-      "name": "title",
-      "selector": "meta[property='og:title']",
-      "attr": "content"
+      "name": "Erik Olsson Fastighetsförmedling",
+      "url_pattern": "erikolsson.se/homes",
+      "type": "property",
+      "fields": [
+        {
+          "name": "title",
+          "selector": "meta[property='og:title']",
+          "attr": "content"
+        },
+        {
+          "name": "description",
+          "selector": "meta[property='og:description']",
+          "attr": "content"
+        },
+        {
+          "name": "image",
+          "selector": "meta[property='og:image']",
+          "attr": "content"
+        },
+        {
+          "name": "url",
+          "selector": "meta[property='og:url']",
+          "attr": "content"
+        },
+        {
+          "name": "provider_id",
+          "json_path": "props.pageProps.home.provider_id"
+        },
+        {
+          "name": "address",
+          "json_path": "props.pageProps.home.address.street"
+        },
+        {
+          "name": "city",
+          "json_path": "props.pageProps.home.address.city"
+        },
+        {
+          "name": "area",
+          "json_path": "props.pageProps.home.address.area"
+        },
+        {
+          "name": "price",
+          "json_path": "props.pageProps.home.price.startingPrice"
+        },
+        {
+          "name": "living_space",
+          "json_path": "props.pageProps.home.living_space"
+        },
+        {
+          "name": "rooms",
+          "json_path": "props.pageProps.home.rooms"
+        },
+        {
+          "name": "monthly_fee",
+          "json_path": "props.pageProps.home.monthly_fee"
+        },
+        {
+          "name": "building_year",
+          "json_path": "props.pageProps.home.building_year"
+        },
+        {
+          "name": "tenure",
+          "json_path": "props.pageProps.home.tenure"
+        },
+        {
+          "name": "status",
+          "json_path": "props.pageProps.home.status.name"
+        },
+        {
+          "name": "broker_name",
+          "json_path": "props.pageProps.home.responsible_broker.name"
+        },
+        {
+          "name": "broker_phone",
+          "json_path": "props.pageProps.home.responsible_broker.phone"
+        }
+      ]
     },
     {
-      "name": "description",
-      "selector": "meta[property='og:description']",
-      "attr": "content"
+      "name": "SkandiaMäklarna",
+      "url_pattern": "skandiamaklarna.se/hitta-hem",
+      "type": "property",
+      "fields": [
+        {
+          "name": "title",
+          "selector": "meta[property='og:title']",
+          "attr": "content"
+        },
+        {
+          "name": "description",
+          "selector": "meta[property='og:description']",
+          "attr": "content"
+        },
+        {
+          "name": "image",
+          "selector": "meta[property='og:image']",
+          "attr": "content"
+        },
+        {
+          "name": "url",
+          "selector": "meta[property='og:url']",
+          "attr": "content"
+        }
+      ]
     },
     {
-      "name": "image",
-      "selector": "meta[property='og:image']",
-      "attr": "content"
-    },
-    {
-      "name": "url",
-      "selector": "meta[property='og:url']",
-      "attr": "content"
-    },
-    {
-      "name": "provider_id",
-      "selector": "meta[name='home:provider_id']",
-      "attr": "content"
-    },
-    {
-      "name": "provider",
-      "selector": "meta[name='home:provider']",
-      "attr": "content"
+      "name": "Croisette",
+      "url_pattern": "croisette.se/obj",
+      "type": "property",
+      "fields": [
+        {
+          "name": "title",
+          "selector": "meta[property='og:title']",
+          "attr": "content"
+        },
+        {
+          "name": "description",
+          "selector": "meta[property='og:description']",
+          "attr": "content"
+        },
+        {
+          "name": "url",
+          "selector": "meta[property='og:url']",
+          "attr": "content"
+        },
+        {
+          "name": "site_name",
+          "selector": "meta[property='og:site_name']",
+          "attr": "content"
+        }
+      ]
     }
   ]
 }

@@ -29,25 +29,49 @@ Categorizes pages into three types:
 
 ## Usage
 
-### Using the wrapper script:
+### CLI Mode (Original)
 
 ```bash
+# Using the wrapper script
 ./scrape.sh <url>
-```
 
-### Or directly:
-
-```bash
+# Or directly with config file
 go run . <url> <config.json>
-```
 
-### Example
-
-```bash
+# Example
 ./scrape.sh "https://www.erikolsson.se/homes/OBJ5NBZMSR2MKXVLF3QBV"
 ```
 
 The scraper will automatically save JSON output to the `data/` directory with timestamped filenames.
+
+### API Mode (NEW!)
+
+Run the scraper as an HTTP API server for dynamic, config-less scraping:
+
+```bash
+# Build and run server
+go build -o hem
+./hem serve 8080
+
+# Or with go run
+go run . serve 8080
+```
+
+Then make HTTP requests:
+
+```bash
+curl -X POST http://localhost:8080/scrape \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://example.com",
+    "fields": [
+      {"name": "title", "selector": "h1"},
+      {"name": "description", "selector": "p"}
+    ]
+  }'
+```
+
+**See [API.md](./API.md) for full API documentation.**
 
 ## Configuration
 
@@ -130,6 +154,8 @@ All extracted data is automatically saved to the `data/` directory as JSON files
 
 ✅ **Intelligent Detection**: Automatically detects page type  
 ✅ **Config-Driven**: No code changes for different sites  
+✅ **API & CLI Modes**: Use as HTTP API or command-line tool  
+✅ **Dynamic Extraction**: Send configs via API without file creation  
 ✅ **Fast**: Minimal HTTP requests  
 ✅ **Extensible**: Easy to add new extraction strategies  
 ✅ **Multi-Broker Ready**: Works across different real estate sites  
@@ -154,11 +180,16 @@ All extracted data is automatically saved to the `data/` directory as JSON files
 
 ```
 hem/
-├── main.go          # Step 1 (Prober) & Step 2 (Analyzer)
+├── main.go          # Step 1 (Prober) & Step 2 (Analyzer) + entry point
 ├── extractor.go     # Step 3 (Extractor)
+├── api.go           # HTTP API server
+├── cmd.go           # CLI and API mode handlers
 ├── scrape.sh        # Convenience wrapper script
-├── config.json      # Data extraction configuration
+├── test_api.sh      # API testing script
+├── config.json      # Data extraction configuration (CLI mode)
+├── examples.http    # Example API requests
 ├── data/            # JSON output directory (auto-created)
+├── API.md           # API documentation
 ├── goals.md         # Original architecture specification
 └── README.md        # This file
 ```

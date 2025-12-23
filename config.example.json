@@ -1,0 +1,122 @@
+{
+  "sites": [
+    {
+      "name": "Real Estate Site",
+      "url_pattern": "realestate.com",
+      "type": "property",
+      "fields": [
+        {
+          "name": "title",
+          "selector": "meta[property='og:title']",
+          "attr": "content"
+        },
+        {
+          "name": "description",
+          "selector": "meta[property='og:description']",
+          "attr": "content"
+        },
+        {
+          "name": "price",
+          "selector": ".price-display"
+        },
+        {
+          "name": "bedrooms",
+          "selector": ".bedrooms",
+          "attr": "data-count"
+        },
+        {
+          "name": "property_id",
+          "selector": "meta[name='listing:id']",
+          "attr": "content"
+        }
+      ]
+    },
+    {
+      "name": "E-commerce Product Page",
+      "url_pattern": "shop.example.com",
+      "type": "product",
+      "fields": [
+        {
+          "name": "title",
+          "selector": "h1.product-title"
+        },
+        {
+          "name": "price",
+          "selector": ".product-price",
+          "attr": "data-price"
+        },
+        {
+          "name": "product_id",
+          "selector": "meta[property='product:retailer_item_id']",
+          "attr": "content"
+        },
+        {
+          "name": "brand",
+          "selector": ".brand-name"
+        },
+        {
+          "name": "availability",
+          "selector": ".stock-status"
+        },
+        {
+          "name": "rating",
+          "selector": ".rating-value",
+          "attr": "data-rating"
+        }
+      ]
+    },
+    {
+      "name": "Blog/News Site",
+      "url_pattern": "blog.example.com",
+      "type": "article",
+      "fields": [
+        {
+          "name": "title",
+          "selector": "meta[property='og:title']",
+          "attr": "content"
+        },
+        {
+          "name": "author",
+          "selector": "meta[name='author']",
+          "attr": "content"
+        },
+        {
+          "name": "published_date",
+          "selector": "meta[property='article:published_time']",
+          "attr": "content"
+        },
+        {
+          "name": "content",
+          "selector": "article .content"
+        },
+        {
+          "name": "tags",
+          "selector": ".article-tags"
+        }
+      ]
+    },
+    {
+      "name": "Next.js Site with JSON",
+      "url_pattern": "nextjs-app.com",
+      "type": "listing",
+      "fields": [
+        {
+          "name": "id",
+          "json_path": "props.pageProps.listing.id"
+        },
+        {
+          "name": "title",
+          "json_path": "props.pageProps.listing.title"
+        },
+        {
+          "name": "price",
+          "json_path": "props.pageProps.listing.price"
+        },
+        {
+          "name": "status",
+          "json_path": "props.pageProps.listing.status"
+        }
+      ]
+    }
+  ]
+}

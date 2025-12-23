@@ -11,7 +11,15 @@ import (
 
 // DataConfig defines what data to extract
 type DataConfig struct {
-	Fields []FieldConfig `json:"fields"`
+	Sites []SiteConfig `json:"sites"`
+}
+
+// SiteConfig defines extraction config for a specific site
+type SiteConfig struct {
+	Name       string        `json:"name"`
+	URLPattern string        `json:"url_pattern"`
+	Type       string        `json:"type"` // The object type to extract (e.g. "property", "product", "article")
+	Fields     []FieldConfig `json:"fields"`
 }
 
 // FieldConfig defines how to extract a single field
@@ -25,17 +33,27 @@ type FieldConfig struct {
 // ExtractedData holds the scraped data
 type ExtractedData map[string]interface{}
 
+// GetSiteConfig returns the site config that matches the URL
+func (c *DataConfig) GetSiteConfig(url string) (*SiteConfig, error) {
+	for _, site := range c.Sites {
+		if strings.Contains(url, site.URLPattern) {
+			return &site, nil
+		}
+	}
+	return nil, fmt.Errorf("no matching site configuration found for URL: %s", url)
+}
+
 // Extractor handles data extraction based on page category
 type Extractor struct {
-	result *ProbeResult
-	config *DataConfig
+	result     *ProbeResult
+	siteConfig *SiteConfig
 }
 
 // NewExtractor creates a new extractor
-func NewExtractor(result *ProbeResult, config *DataConfig) *Extractor {
+func NewExtractor(result *ProbeResult, siteConfig *SiteConfig) *Extractor {
 	return &Extractor{
-		result: result,
-		config: config,
+		result:     result,
+		siteConfig: siteConfig,
 	}
 }
 
@@ -72,7 +90,7 @@ func (e *Extractor) extractStatic() (ExtractedData, error) {
 	}
 
 	// Then extract fields from config
-	for _, field := range e.config.Fields {
+	for _, field := range e.siteConfig.Fields {
 		var value string
 
 		if field.Attr != "" {
@@ -100,7 +118,7 @@ func (e *Extractor) extractHydrated() (ExtractedData, error) {
 		jsonData, err := e.extractNextData()
 		if err == nil {
 			// Extract fields using JSON paths
-			for _, field := range e.config.Fields {
+			for _, field := range e.siteConfig.Fields {
 				if field.JSONPath != "" {
 					value := extractJSONPath(jsonData, field.JSONPath)
 					if value != nil {
@@ -116,7 +134,7 @@ func (e *Extractor) extractHydrated() (ExtractedData, error) {
 	if e.result.HasInitialState {
 		jsonData, err := e.extractInitialState()
 		if err == nil {
-			for _, field := range e.config.Fields {
+			for _, field := range e.siteConfig.Fields {
 				if field.JSONPath != "" {
 					value := extractJSONPath(jsonData, field.JSONPath)
 					if value != nil {
