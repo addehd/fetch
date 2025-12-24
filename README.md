@@ -50,8 +50,8 @@ Run the scraper as an HTTP API server for dynamic, config-less scraping:
 
 ```bash
 # Build and run server
-go build -o hem
-./hem serve 8080
+go build -o fetch
+./fetch serve 8080
 
 # Or with go run
 go run . serve 8080
@@ -179,7 +179,7 @@ All extracted data is automatically saved to the `data/` directory as JSON files
 ## Project Structure
 
 ```
-hem/
+fetch/
 ├── main.go          # Step 1 (Prober) & Step 2 (Analyzer) + entry point
 ├── extractor.go     # Step 3 (Extractor)
 ├── api.go           # HTTP API server

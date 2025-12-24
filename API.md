@@ -6,13 +6,13 @@ The scraper can now run as an HTTP API server, allowing you to scrape websites d
 
 ```bash
 # Build the binary first (optional)
-go build -o hem
+go build -o fetch
 
 # Start server on default port (8080)
-./hem serve
+./fetch serve
 
 # Start server on custom port
-./hem serve 3000
+./fetch serve 3000
 ```
 
 ## Endpoints
@@ -158,7 +158,7 @@ The original CLI mode still works:
 
 ```bash
 # Using config file
-./hem https://example.com config.json
+./fetch https://example.com config.json
 
 # Or with go run
 go run . https://example.com config.json

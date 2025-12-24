@@ -1,4 +1,4 @@
-module github.com/addehd/hem
+module github.com/addehd/fetch
 
 go 1.21
 

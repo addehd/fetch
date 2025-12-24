@@ -6,13 +6,13 @@ Your scraper now supports **two modes of operation**:
 
 ### 1. CLI Mode (Original)
 - Works exactly as before with config files
-- `./hem <url> config.json`
+- `./fetch <url> config.json`
 
 ### 2. API Mode (NEW!)
 - HTTP REST API server
 - Dynamic field configuration via JSON requests
 - No config files needed
-- `./hem serve [port]`
+- `./fetch serve [port]`
 
 ## New Files
 
@@ -59,13 +59,13 @@ Your scraper now supports **two modes of operation**:
 ### Start the API Server
 ```bash
 # Build first
-go build -o hem
+go build -o fetch
 
 # Default port (8080)
-./hem serve
+./fetch serve
 
 # Custom port
-./hem serve 3000
+./fetch serve 3000
 ```
 
 ### Make API Requests
@@ -142,7 +142,7 @@ curl -X POST http://localhost:8080/scrape \
 
 ## Next Steps
 
-1. Start the server: `./hem serve 8080`
+1. Start the server: `./fetch serve 8080`
 2. Test with: `./test_api.sh`
 3. Read full docs: `API.md`
 4. Try examples: `examples.http`

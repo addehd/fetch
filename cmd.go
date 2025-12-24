@@ -12,7 +12,7 @@ import (
 // RunCLI runs the scraper in CLI mode (original behavior)
 func RunCLI(args []string) {
 	if len(args) < 2 {
-		log.Fatal("Usage: hem <url> <config.json>")
+		log.Fatal("Usage: fetch <url> <config.json>")
 	}
 
 	url := args[0]

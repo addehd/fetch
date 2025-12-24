@@ -1,0 +1,8 @@
+# Compiled binary
+fetch
+
+# Data directory (scraped output)
+data/
+
+# macOS
+.DS_Store

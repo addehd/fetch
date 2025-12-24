@@ -56,13 +56,13 @@ func main() {
 }
 
 func printUsage() {
-	fmt.Println("hem - Intelligent web scraper")
+	fmt.Println("fetch - Intelligent web scraper")
 	fmt.Println("\nUsage:")
-	fmt.Println("  CLI mode:  hem <url> <config.json>")
-	fmt.Println("  API mode:  hem serve [port]")
+	fmt.Println("  CLI mode:  fetch <url> <config.json>")
+	fmt.Println("  API mode:  fetch serve [port]")
 	fmt.Println("\nExamples:")
-	fmt.Println("  hem https://example.com config.json")
-	fmt.Println("  hem serve 8080")
+	fmt.Println("  fetch https://example.com config.json")
+	fmt.Println("  fetch serve 8080")
 }
 
 // probeURL performs a lightweight HTTP request and analysis
